@@ -13,7 +13,7 @@ The model must:
 Usage:
     python -m eval.eval_mixed_retrieval \
         --model_path facebook/pe-av-small \
-        --lora_path ./weights/fate-lora \
+        --lora_path ./weights/fate \
         --test_dir ./data/avsync15 \
         --dataset avsync \
         --num_distractors 50
@@ -445,7 +445,7 @@ def main():
         help="Local path or Hugging Face ID for the base PE-AV model",
     )
     parser.add_argument(
-        "--lora_path", type=str, default="./weights/fate-lora",
+        "--lora_path", type=str, default="./weights/fate",
         help="Local path to the released FATE LoRA checkpoint",
     )
     parser.add_argument(

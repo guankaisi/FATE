@@ -5,7 +5,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 MODEL_PATH="${MODEL_PATH:-facebook/pe-av-small}"
-FATE_CHECKPOINT="${FATE_CHECKPOINT:-./weights/fate-lora}"
+FATE_CHECKPOINT="${FATE_CHECKPOINT:-./weights/fate}"
 DATA_DIR="${DATA_DIR:-./data/avsync15}"
 DATASET="${DATASET:-avsync}"
 CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0}"

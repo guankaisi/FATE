@@ -15,10 +15,16 @@ hf download facebook/pe-av-small \
   --local-dir weights/pe-av-small
 ```
 
+The [FATE LoRA adapter](weights/fate) for PE-AV-small is included in this repository. If you cloned an earlier version, run the following from the repository root to fetch just the adapter files.
+
 ```bash
-hf download Guan123/fate \
-  --local-dir weights/fate
+mkdir -p weights/fate
+for file in adapter_config.json adapter_model.safetensors; do
+  curl -fL "https://raw.githubusercontent.com/guankaisi/FATE/main/weights/fate/$file" -o "weights/fate/$file"
+done
 ```
+
+**Checkpoint provenance.** This is an early experimental checkpoint (`checkpoint-epoch-3`) for testing the inference pipeline. It differs from the checkpoint used for Table 1. The training directory contains videos from AVSync-15 and VGG-Sync, so scores on those benchmarks do not measure held-out performance.
 
 ### 2. **Environment Setup**
 
@@ -60,7 +66,7 @@ The base model may also be downloaded automatically:
 ```bash
 python -m eval.eval_mixed_retrieval \
   --model_path facebook/pe-av-small \
-  --lora_path ./weights/fate-lora \
+  --lora_path ./weights/fate \
   --test_dir ./data/avsync15 \
   --dataset avsync \
   --num_distractors 50 \
@@ -81,7 +87,7 @@ To verify installation and checkpoint loading on one video:
 ```bash
 python -m eval.eval_mixed_retrieval \
   --model_path ./weights/pe-av-small \
-  --lora_path ./weights/fate-lora \
+  --lora_path ./weights/fate \
   --test_dir ./data/avsync15 \
   --num_distractors 0 \
   --ks 1 3 \
